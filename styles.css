@@ -197,25 +197,26 @@ hr { margin: 0; border: 0; }
   border-radius: 50% 50% 20% 20%;
   box-shadow: 0 0 15px 0 rgba(247, 93, 0, .4), 0 -6px 4px 0 rgba(247, 128, 0, .7);
 }
-.glow {                    /* blue base of the flame and the warm halo */
-  position: absolute; z-index: 3; left: 50%; top: -48px;
-  width: 26px; height: 60px; margin-left: -13px;
+.candle-glow {             /* blue base of the flame and a soft warm halo above it */
+  position: absolute; z-index: 3; left: 50%; top: -34px;
+  width: 22px; height: 42px; margin-left: -11px;
   border-radius: 50% 50% 35% 35%;
-  background: rgba(0, 133, 255, .7);
-  box-shadow: 0 -40px 30px 0 #dc8a0c, 0 40px 50px 0 #dc8a0c,
-              inset 3px 0 2px 0 rgba(0, 133, 255, .6), inset -3px 0 2px 0 rgba(0, 133, 255, .6);
+  background: rgba(0, 133, 255, .3);
+  box-shadow: 0 -40px 30px 0 rgba(220, 138, 12, .45),
+              inset 2px 0 2px 0 rgba(0, 133, 255, .3), inset -2px 0 2px 0 rgba(0, 133, 255, .3);
 }
-.glow::before {
+.candle-glow::before {
   content: ""; position: absolute; left: 50%; bottom: 0;
   width: 70%; height: 60%; transform: translateX(-50%);
   border-radius: 50%; background: rgba(0, 0, 0, .35);
 }
-.blinking-glow {           /* flickering light cast around the candle */
-  position: absolute; left: 50%; top: -55%;
-  width: 100px; height: 180px; margin-left: -50px;
+.blinking-glow {           /* flickering light around the flame only, kept above the wax */
+  position: absolute; left: 50%; top: -150px;
+  width: 90px; height: 130px; margin-left: -45px;
   border-radius: 50%;
   background: #ff6000;
-  filter: blur(60px);
+  opacity: .45;
+  filter: blur(45px);
   animation: candle-blink .1s infinite;
 }
 /* the second candle flickers out of step with the first */
@@ -230,7 +231,7 @@ hr { margin: 0; border: 0; }
   50% { height: 140px; }
 }
 @keyframes candle-blink {
-  50% { opacity: .8; }
+  50% { opacity: .36; }
 }
 
 /* ---------- 02 Synopsis ---------- */
@@ -241,15 +242,15 @@ hr { margin: 0; border: 0; }
 }
 .rule { width: 100%; height: 0.5px; background: var(--muted); }
 .synopsis-row { display: flex; flex-direction: column; align-items: center; gap: 32px; width: 100%; }
-.poster-wrap { position: relative; width: 260px; flex: none; }
-.poster { position: relative; width: 100%; aspect-ratio: 377 / 566; object-fit: cover; }
+.poster-wrap { position: relative; isolation: isolate; width: 260px; flex: none; }
+.poster { position: relative; z-index: 1; width: 100%; aspect-ratio: 377 / 566; object-fit: cover; }
 /* Warm blurred glow behind the poster (Figma "Glow" ellipse). Intensity matched by eye to the render. */
 .glow {
-  position: absolute; pointer-events: none;
-  left: -75px; top: 39.5px; width: 320px; height: 240px;
+  position: absolute; z-index: 0; pointer-events: none;
+  left: -30%; top: 2%; width: 160%; height: 90%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(150, 45, 25, 0.22), rgba(150, 45, 25, 0) 100%);
-  filter: blur(40px);
+  background: radial-gradient(closest-side, rgba(220, 138, 12, .45), rgba(220, 138, 12, 0) 100%);
+  filter: blur(50px);
 }
 .synopsis-text { display: flex; flex-direction: column; gap: 16px; width: 100%; }
 .synopsis-body {
@@ -385,11 +386,7 @@ hr { margin: 0; border: 0; }
     gap: 35px;
   }
   .poster-wrap { width: clamp(260px, 26.2vw, 377px); }
-  .glow {
-    left: -13px; top: 31px; width: 121%; height: 59.4%;
-    background: radial-gradient(closest-side, rgba(150, 45, 25, 0.28), rgba(150, 45, 25, 0) 100%);
-    filter: blur(60px);
-  }
+  .glow { filter: blur(70px); }
   .synopsis-text { width: auto; flex: 0 1 488px; min-width: 0; gap: 31.47px; }
   .synopsis-text .section-header { gap: 10.49px; }
   .synopsis-text .section-title { font-size: clamp(40px, 3.64vw, 52.45px); }
