@@ -488,3 +488,17 @@ hr { margin: 0; border: 0; }
   *, *::before, *::after { transition: none !important; }
   .flame, .blinking-glow { animation: none !important; }
 }
+
+/* ---------- Scroll fade-in ----------
+   script.js adds .reveal only to content that starts below the fold,
+   then .is-visible when it scrolls into view. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .9s ease, transform .9s ease;
+  transition-delay: var(--reveal-delay, 0s);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+}

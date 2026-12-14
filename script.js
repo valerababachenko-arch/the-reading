@@ -50,6 +50,36 @@ const TRAILER_URL = "";
     trailer.appendChild(el);
   });
 
+  // ----- Scroll fade-in -----
+  // Only content that starts below the fold fades in; what is visible on load shows at once.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const targets = document.querySelectorAll([
+      ".synopsis .rule", ".poster-wrap", ".synopsis-text",
+      ".section-header", ".card", ".section-rule",
+      ".g-item", ".gallery-action", ".credit", ".footer"
+    ].join(","));
+    const fold = window.innerHeight;
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+
+    targets.forEach((el) => {
+      if (el.getBoundingClientRect().top < fold) return; // already on screen
+      // stagger siblings that come into view together (gallery photos, cards)
+      const group = el.parentElement ? Array.from(el.parentElement.children).filter((c) => c.matches(".g-item, .card")) : [];
+      const i = group.indexOf(el);
+      if (i > 0) el.style.setProperty("--reveal-delay", (i * 0.12) + "s");
+      el.classList.add("reveal");
+      revealObserver.observe(el);
+    });
+  }
+
   // ----- Gallery lightbox -----
   const items = Array.from(document.querySelectorAll(".g-item"));
   const lb = document.querySelector(".lightbox");
