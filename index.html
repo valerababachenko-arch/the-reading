@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Reading | A documentary by Sufi Latif</title>
+  <meta name="claude:search" content="Website for the documentary film The Reading. Visitors watch the trailer, read the plot synopsis, meet the two characters, browse behind-the-scenes photos and read the credits. Dark cinematic one-page site with old-style serif type and amber accents.">
+  <meta name="description" content="A psychic medium performs a reading on a psychology professor to uncover what's behind the unknown.">
+  <link rel="preload" href="assets/fonts/im-fell-dw-pica-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Nav -->
+  <header class="nav">
+    <a class="logo" href="#top">The Reading</a>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 45 30" aria-hidden="true"><path d="M0 1h45M0 15h45M0 29h45" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </header>
+
+  <!-- Menu overlay (not in the Figma file: added so the hamburger icon does something) -->
+  <nav class="menu" id="menu" aria-label="Sections" hidden>
+    <button class="menu-close" type="button" aria-label="Close menu">&times;</button>
+    <ul>
+      <li><a href="#trailer">Trailer</a></li>
+      <li><a href="#story">Plot Synopsis</a></li>
+      <li><a href="#characters">Characters</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#credits">Credits</a></li>
+    </ul>
+  </nav>
+
+  <main id="top">
+
+    <!-- 01 Trailer (Hero) -->
+    <section class="hero" id="trailer">
+      <div class="hero-title">
+        <p class="hero-kicker">A DOCUMENTARY BY SUFI LATIF</p>
+        <h1 class="hero-heading">The Reading</h1>
+      </div>
+      <div class="trailer">
+        <button class="trailer-btn" type="button" aria-label="Watch trailer">
+          <span class="trailer-label">Watch Trailer</span>
+          <span class="play" aria-hidden="true">
+            <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="38.5" fill="#F4EDE3" stroke="#66574A" stroke-width="3"/><path d="M33 29.5v21l17-10.5z" fill="#090909"/></svg>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 02 Plot Synopsis -->
+    <section class="synopsis" id="story">
+      <hr class="rule">
+      <div class="synopsis-row">
+        <div class="poster-wrap">
+          <span class="glow" aria-hidden="true"></span>
+          <img class="poster" src="assets/poster.png" width="377" height="566" alt="The Reading film poster: a lit candle in the dark with the title above it">
+        </div>
+        <div class="synopsis-text">
+          <div class="section-header">
+            <p class="eyebrow">THE STORY</p>
+            <h2 class="section-title">Plot Synopsis</h2>
+          </div>
+          <p class="synopsis-body">A psychic medium performs a reading on a psychology professor to uncover what's behind the unknown</p>
+        </div>
+      </div>
+      <hr class="rule">
+    </section>
+
+    <!-- 03 Characters -->
+    <section class="characters" id="characters">
+      <div class="section-header">
+        <p class="eyebrow">THE PEOPLE</p>
+        <h2 class="section-title">Characters</h2>
+      </div>
+      <div class="cards">
+        <article class="card card--barr">
+          <img class="card-photo" src="assets/nathaniel-barr.png" width="378" height="374" alt="Portrait of Dr. Nathaniel Barr">
+          <h3 class="card-name">Dr. Nathaniel Barr</h3>
+          <p class="card-role">Psychology Professor</p>
+          <div class="card-bio">
+            <p>Nathaniel Barr is a Professor of Creativity and Creative Thinking, specializing in cognitive psychology.</p>
+            <p>Nathaniel earned his BA, MA, and PhD, and held a postdoctoral fellowship in the Psychology Department at the University of Waterloo.</p>
+            <p>He and his co-authors were awarded the 2016 Ig Nobel Peace Prize for their paper, On the reception and detection of pseudo-profound bullshit.</p>
+          </div>
+        </article>
+        <article class="card card--ellen">
+          <img class="card-photo" src="assets/ellen-francisco.png" width="352" height="382" alt="Portrait of Ellen Francisco">
+          <h3 class="card-name">Ellen Francisco</h3>
+          <p class="card-role">Psychic Medium</p>
+          <div class="card-bio">
+            <p>Ellen Marie Francisco is a Clairvoyant Psychic Medium born and raised in Toronto.</p>
+            <p>Her gifts include prophetic dreaming and spirit visitations, and have expanded over the decades to include mediumship, tarot, and tea leaf readings.</p>
+            <p>Ellen Marie was voted one of Ottawa’s Best Psychics and recognized by CBRB as one of the best businesses in Canada in 2023, 2024, and 2025.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="section-rule">
+
+    <!-- 04 Gallery -->
+    <section class="gallery" id="gallery">
+      <div class="section-header">
+        <p class="eyebrow">BEHIND THE SCENES</p>
+        <h2 class="section-title">Gallery</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="g-row1">
+          <button class="g-item g-featured" type="button" data-index="0"><img src="assets/gallery-1.png" width="788" height="480" alt="Crew filming an outdoor interview on a backyard deck surrounded by red autumn leaves"></button>
+          <div class="g-stack">
+            <button class="g-item" type="button" data-index="1"><img src="assets/gallery-2.png" width="388" height="228" alt="Crew setting up cameras around a candlelit table indoors"></button>
+            <button class="g-item" type="button" data-index="2"><img src="assets/gallery-3.png" width="388" height="228" alt="Sound operator holding a boom microphone during a take"></button>
+          </div>
+        </div>
+        <div class="g-row2">
+          <button class="g-item" type="button" data-index="3"><img src="assets/gallery-4.png" width="388" height="280" alt="Filming in a lecture hall with an operator at the camera"></button>
+          <button class="g-item" type="button" data-index="4"><img src="assets/gallery-5.png" width="388" height="280" alt="Setting up a tea reading in a living room"></button>
+          <button class="g-item g-wide" type="button" data-index="5"><img src="assets/gallery-6.png" width="376" height="280" alt="Camera operator filming a walk through autumn woods"></button>
+        </div>
+      </div>
+      <div class="gallery-action">
+        <button class="btn" type="button" data-open-gallery>View Full Gallery</button>
+      </div>
+    </section>
+
+    <!-- 05 Credits -->
+    <section class="credits" id="credits">
+      <div class="section-header section-header--center">
+        <p class="eyebrow eyebrow--upright">THE TEAM</p>
+        <h2 class="section-title">Credits</h2>
+      </div>
+      <dl class="credits-list">
+        <div class="credit"><dt>STARRING</dt><dd>Ellen Francisco <span class="amp">&amp;</span> Nathaniel Barr</dd></div>
+        <div class="credit"><dt>MUSIC BY</dt><dd>Leah Katerberg</dd></div>
+        <div class="credit"><dt>SONG:”FATED”</dt><dd>Kat Duma</dd></div>
+        <div class="credit"><dt>TRANSMEDIA PRODUCER</dt><dd>Hayden Williams</dd></div>
+        <div class="credit"><dt>DIRECTOR OF PHOTOGRAPHY</dt><dd>Lisa Crisp</dd></div>
+        <div class="credit"><dt>1st A.C.</dt><dd>Maksim Mikhalchenko</dd></div>
+        <div class="credit"><dt>PICTURE EDITOR</dt><dd>Tre Clayton-Babb</dd></div>
+        <div class="credit"><dt>ASSISTANT PICTURE EDITOR</dt><dd>Emily Vanessa Wallace</dd></div>
+        <div class="credit"><dt>PRODUCTION DESIGNER</dt><dd>Jamie Wtch</dd></div>
+        <div class="credit"><dt>PRODUCTION ASSISTANCT</dt><dd>Brayden Levy</dd></div>
+        <div class="credit"><dt>KEY GRIP</dt><dd>Trevor Stone</dd></div>
+        <div class="credit"><dt>HEAD LIGHTING TECHNICIAN</dt><dd>Raffaele Milazzo</dd></div>
+        <div class="credit"><dt>SUPERVISING SOUND EDITOR</dt><dd>Zulifati Zulifati</dd></div>
+        <div class="credit"><dt>PRODUCTION SOUND MIXER</dt><dd>Michael Shapira</dd></div>
+        <div class="credit"><dt>COLOURIST</dt><dd>Zulifati Zulifati</dd></div>
+        <div class="credit"><dt>BTS CAMERA/SOUND</dt><dd>Jaimie Wych</dd></div>
+        <div class="credit"><dt>CONCEPT ARTIST</dt><dd>Amin Anab</dd></div>
+        <div class="credit"><dt>PRODUCED BY</dt><dd>Mathew D’Agostino</dd></div>
+        <div class="credit"><dt>DIRECTED BY</dt><dd>Sufi Latif</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <a class="logo" href="#top">The Reading</a>
+    <p class="footer-meta">© 2026<span class="footer-links"> · <a href="#">Contact</a> · <a href="#">Press Kit</a></span></p>
+  </footer>
+
+  <!-- Lightbox (not in the Figma file: added for the gallery images and button) -->
+  <div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Gallery viewer">
+    <button class="lb-close" type="button" aria-label="Close">&times;</button>
+    <button class="lb-prev" type="button" aria-label="Previous image">&#8249;</button>
+    <img class="lb-img" src="" alt="">
+    <button class="lb-next" type="button" aria-label="Next image">&#8250;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
