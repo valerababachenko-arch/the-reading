@@ -2,7 +2,7 @@
 
 // Paste the trailer link here when it is ready (YouTube/Vimeo embed URL or an .mp4 file).
 // Example: "https://www.youtube.com/embed/VIDEO_ID?autoplay=1"
-const TRAILER_URL = "";
+const TRAILER_URL = "https://www.youtube.com/embed/6pE4rDPaJ98?autoplay=1&rel=0";
 
 (function () {
   // ----- Menu -----
